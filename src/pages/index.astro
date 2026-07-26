@@ -1,17 +1,414 @@
 ---
+import Layout from "../layouts/Layout.astro";
 
+const proyectos = [
+  {
+    nombre: "medebooks",
+    url: "https://medebooks.app",
+    descripcion: "Directorio de librerías y bibliotecas del Área Metropolitana de Medellín. Mapa interactivo, agenda de eventos y comunidad de lectores.",
+    tag: "Producto · IA",
+    año: "2025–",
+  },
+  {
+    nombre: "NubeRaíz",
+    url: "https://nuberaiz.com",
+    descripcion: "Medio de periodismo familiar. Historias sobre crianza, vida doméstica y lo que significa construir una familia hoy.",
+    tag: "Periodismo",
+    año: "2023–",
+  },
+  {
+    nombre: "En caso de cáncer",
+    url: "https://open.spotify.com/show/6XfSNjTdLzyTugC1OMAIqL",
+    descripcion: "Podcast sobre la experiencia del cáncer, lanzado con mi hermano. Una respuesta a lo que vivimos en familia desde 2018.",
+    tag: "Podcast",
+    año: "2023",
+  },
+  {
+    nombre: "Conectenis",
+    url: "https://conectenis.vercel.app/",
+    descripcion: "App para conectar jugadores de tenis entre sí. Construida con IA.",
+    tag: "Producto · IA",
+    año: "2025–",
+  },
+  {
+    nombre: "Coinosis",
+    url: "https://github.com/juandaveth/coinosis",
+    descripcion: "Plataforma Web3 para incentivos on-chain. Uno de los primeros productos cripto en Colombia.",
+    tag: "Web3",
+    año: "2020–2022",
+  },
+];
+
+const comunidadesActivas = [
+  { nombre: "La Sociedad del Fermento", url: null, descripcion: "Comunidad de fermentadores que se reúne quincenalmente en El Escampadero, Medellín.", año: "2026–" },
+  { nombre: "Semillero VibeCoding", url: null, descripcion: "Comunidad de construcción de productos con IA, ligada a la Universidad de Antioquia.", año: "2024–" },
+];
+
+const comunidadesPasadas = [
+  { nombre: "BuidlGuidl", url: "https://buidlguidl.com/", descripcion: "Contribución open source al grupo de builders más activo del ecosistema Ethereum. SpeedRunEthereum, Scaffold-ETH y tooling para L2s y DAOs.", año: "2022–", tags: ["Open Source"] },
+  { nombre: "ETH Kipu", url: "https://www.ethkipu.org/en", descripcion: "Organización para la enseñanza de Solidity y desarrollo de smart contracts en Latinoamérica.", año: "2022–", eduUrl: "https://edp.ethkipu.org/", tags: ["Educación", "Solidity"] },
+  { nombre: "Ethereum Colombia", url: "https://linkedin.com/company/ethcolombia/", descripcion: "Comunidad cripto en Colombia. Punto más alto: Devcon Bogotá 2022.", año: "2021–", tags: ["DAO", "Hackathon"] },
+  { nombre: "Ethereum Bogotá", url: "https://www.meetup.com/ethereum-bogota/", descripcion: "La primera comunidad de Ethereum en Colombia. De aquí nació todo lo demás.", año: "2020", tags: ["Speed Run Ethereum", "Meetups"] },
+];
+
+const ahora = [
+  { emoji: "🚴", titulo: "Ciclismo", descripcion: "Completé mi primer Gran Fondo. Hago bikepacking cada que puedo." },
+  { emoji: "🎾", titulo: "Tenis", descripcion: "Juego semanalmente. De ahí nació Conectenis." },
+  { emoji: "🌊", titulo: "Natación en aguas abiertas", descripcion: "Entrando para competir en el Oceanman en República Dominicana." },
+  { emoji: "🧪", titulo: "Fermentación", descripcion: "La Sociedad del Fermento se reúne quincenalmente en El Escampadero." },
+  { emoji: "✍️", titulo: "Escritura familiar", descripcion: "Historias de crianza y vida doméstica en NubeRaíz." },
+];
+
+const linea_tiempo = [
+  { año: "2016", texto: "Inicio de vida nómada digital. Cuatro años viajando y haciendo páginas web por el mundo." },
+  { año: "2018", texto: "El cáncer de mi hermano. Una experiencia que cambió cómo cuento historias." },
+  { año: "2020", texto: "Desarrollador frontend en Bellatrix (Bogotá). Primer contacto con blockchain y Ethereum." },
+  { año: "2020", texto: "Creación de Ethereum Bogotá y Coinosis, plataforma Web3." },
+  { año: "2022", texto: "Devcon Bogotá. Nace Ethereum Colombia. Un año en la Ethereum Foundation. ETH Kipu." },
+  { año: "2023", texto: "Lanzamiento del podcast 'En caso de cáncer' con mi hermano." },
+  { año: "2025", texto: "Periodismo familiar en NubeRaíz. Productos con IA: medebooks y Conectenis." },
+  { año: "2026", texto: "La Sociedad del Fermento. Seguimos construyendo." },
+];
+
+const sugerencias = [
+  "¿Qué es medebooks?",
+  "¿Cómo empezaste con blockchain?",
+  "¿Qué es NubeRaíz?",
+  "¿Qué comunidades has creado?",
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section style="min-height: 100dvh; display: flex; flex-direction: column;">
+
+    <!-- Nav -->
+    <nav style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: -0.01em; color: var(--neon);">
+        juandavid.xyz
+      </span>
+      <div style="display: flex; align-items: center; gap: 1.5rem; font-size: 0.8125rem; color: var(--ink-soft);">
+        <a href="#proyectos" style="color: var(--ink-soft); text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-soft)'">Proyectos</a>
+        <a href="#comunidades" style="color: var(--ink-soft); text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-soft)'">Comunidades</a>
+        <a href="#historia" style="color: var(--ink-soft); text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-soft)'">Historia</a>
+        <button id="theme-toggle" aria-label="Cambiar tema"
+          style="background: none; border: 1px solid var(--line); border-radius: 0.375rem; padding: 0.25rem 0.5rem; cursor: pointer; font-size: 0.875rem; color: var(--ink-soft); transition: border-color 0.15s, color 0.15s; line-height: 1;">
+          🌙
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero contenido -->
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center;">
+
+      <!-- Eyebrow -->
+      <p style="font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1.25rem; font-family: 'Inter', sans-serif;">
+        Builder · Speaker · Periodista · Medellín
+      </p>
+
+      <!-- Nombre -->
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 10vw, 7rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); margin-bottom: 2.5rem;">
+        juandavid
+      </h1>
+
+      <!-- Chat central -->
+      <div id="hero-chat" style="width: 100%; max-width: 640px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; text-align: left;">
+
+        <!-- Chat messages -->
+        <div id="chat-messages" style="padding: 1.25rem; min-height: 120px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+          <div style="background: var(--bg-3); border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--ink); max-width: 85%;">
+            Hola 👋 Soy Juan David. Pregúntame sobre mis proyectos, mi historia, o lo que quieras saber de mí.
+          </div>
+        </div>
+
+        <!-- Sugerencias -->
+        <div id="sugerencias" style="padding: 0 1.25rem 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          {sugerencias.map((s) => (
+            <button
+              class="sugerencia"
+              style="font-size: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 2rem; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s;"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+
+        <!-- Input -->
+        <div style="display: flex; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--line); background: var(--bg-3);">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Escribe tu pregunta…"
+            style="flex: 1; background: transparent; border: none; outline: none; font-size: 0.875rem; color: var(--ink); font-family: 'Inter', sans-serif;"
+          />
+          <button
+            id="chat-send"
+            style="background: var(--neon); color: #0C0C0C; border: none; border-radius: 0.5rem; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: opacity 0.15s; white-space: nowrap;"
+          >
+            Enviar →
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <p style="margin-top: 3rem; font-size: 0.75rem; color: var(--ink-soft); letter-spacing: 0.05em;">
+        ↓ proyectos · comunidades · historia
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROYECTOS ═══════════════ -->
+  <section id="proyectos" style="max-width: 720px; margin: 0 auto; padding: 5rem 1.5rem;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2.5rem;">
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);">Proyectos</h2>
+      <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft);">{proyectos.length} proyectos</span>
+    </div>
+
+    {proyectos.map((p) => (
+      <div style="border-top: 1px solid var(--line); padding: 1.5rem 0; display: flex; align-items: start; justify-content: space-between; gap: 1.5rem;">
+        <div style="flex: 1;">
+          {p.url ? (
+            <a href={p.url} target="_blank" rel="noopener noreferrer"
+              style="font-family: 'Space Grotesk', sans-serif; font-size: 1.125rem; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.15s;"
+              onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--ink)'">
+              {p.nombre} ↗
+            </a>
+          ) : (
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 1.125rem; font-weight: 600; color: var(--ink);">{p.nombre}</span>
+          )}
+          <p style="font-size: 0.875rem; line-height: 1.6; margin-top: 0.5rem; color: var(--ink-soft);">{p.descripcion}</p>
+        </div>
+        <div style="text-align: right; flex-shrink: 0;">
+          <span style="font-size: 0.75rem; color: var(--ink-soft); display: block;">{p.año}</span>
+          <span style="font-size: 0.75rem; color: var(--neon); display: block; margin-top: 0.25rem;">{p.tag}</span>
+        </div>
+      </div>
+    ))}
+    <div style="border-top: 1px solid var(--line);"></div>
+  </section>
+
+  <!-- ═══════════════ COMUNIDADES ═══════════════ -->
+  <section id="comunidades" style="max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 5rem;">
+    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2.5rem;">Comunidades</h2>
+
+    <!-- Activas -->
+    <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--neon); margin-bottom: 0.75rem; font-weight: 600;">Hoy</p>
+    {comunidadesActivas.map((c) => (
+      <div style="border-top: 1px solid var(--line); padding: 1.25rem 0; display: flex; align-items: start; justify-content: space-between; gap: 1.5rem;">
+        <div style="flex: 1;">
+          {c.url ? (
+            <a href={c.url} target="_blank" rel="noopener noreferrer"
+              style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.15s;"
+              onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--ink)'">
+              {c.nombre} ↗
+            </a>
+          ) : (
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--ink);">{c.nombre}</span>
+          )}
+          <p style="font-size: 0.875rem; line-height: 1.6; margin-top: 0.375rem; color: var(--ink-soft);">{c.descripcion}</p>
+        </div>
+        <span style="font-size: 0.75rem; color: var(--ink-soft); flex-shrink: 0;">{c.año}</span>
+      </div>
+    ))}
+    <div style="border-top: 1px solid var(--line); margin-bottom: 2rem;"></div>
+
+    <!-- Anteriores -->
+    <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.75rem; font-weight: 600;">Anteriores</p>
+    {comunidadesPasadas.map((c) => (
+      <div style="border-top: 1px solid var(--line); padding: 1.25rem 0; display: flex; align-items: start; justify-content: space-between; gap: 1.5rem; opacity: 0.75;">
+        <div style="flex: 1;">
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            {c.url ? (
+              <a href={c.url} target="_blank" rel="noopener noreferrer"
+                style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.15s;"
+                onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--ink)'">
+                {c.nombre} ↗
+              </a>
+            ) : (
+              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--ink);">{c.nombre}</span>
+            )}
+            {c.tags?.map((t: string) => <span style="font-size:0.7rem; color:var(--neon); border:1px solid var(--neon); border-radius:2rem; padding:0.1rem 0.5rem; white-space:nowrap;">{t}</span>)}
+          </div>
+          <p style="font-size: 0.875rem; line-height: 1.6; margin-top: 0.375rem; color: var(--ink-soft);">
+            {c.descripcion}
+            {c.eduUrl && (
+              <span> <a href={c.eduUrl} target="_blank" rel="noopener noreferrer"
+                style="color: var(--neon); text-decoration: underline; text-underline-offset: 3px;">
+                Ver programa →
+              </a></span>
+            )}
+          </p>
+        </div>
+        <span style="font-size: 0.75rem; color: var(--ink-soft); flex-shrink: 0;">{c.año}</span>
+      </div>
+    ))}
+    <div style="border-top: 1px solid var(--line);"></div>
+  </section>
+
+  <!-- ═══════════════ AHORA ═══════════════ -->
+  <section style="max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 5rem;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2.5rem;">
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);">Lo que hago</h2>
+      <a href="https://blog.juandavid.xyz/ahora" target="_blank" rel="noopener noreferrer"
+        style="font-size: 0.75rem; color: var(--ink-soft); text-decoration: none; transition: color 0.15s;"
+        onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--ink-soft)'">/ahora ↗</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+      {ahora.map((a) => (
+        <div style="background: var(--bg-2); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem;">
+          <span style="font-size: 1.5rem;">{a.emoji}</span>
+          <p style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--ink); margin-top: 0.75rem; font-size: 0.9375rem;">{a.titulo}</p>
+          <p style="font-size: 0.8125rem; line-height: 1.6; color: var(--ink-soft); margin-top: 0.375rem;">{a.descripcion}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ═══════════════ HISTORIA ═══════════════ -->
+  <section id="historia" style="max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 6rem;">
+    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 3rem;">Historia</h2>
+
+    <div style="position: relative;">
+      <!-- Línea vertical -->
+      <div style="position: absolute; left: 54px; top: 6px; bottom: 6px; width: 1px; background: var(--line);"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+        {linea_tiempo.map((item) => (
+          <div style="display: flex; gap: 1.25rem; align-items: flex-start;">
+            <span style="width: 48px; flex-shrink: 0; text-align: right; font-size: 0.8125rem; color: var(--ink-soft); padding-top: 2px; font-variant-numeric: tabular-nums;">{item.año}</span>
+            <div style="width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; position: relative; z-index: 1; background: var(--bg); border: 2px solid var(--neon);"></div>
+            <p style="font-size: 0.875rem; line-height: 1.65; color: var(--ink-soft); padding-top: 0px; flex: 1;">{item.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer style="border-top: 1px solid var(--line); max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem;">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; color: var(--neon);">juandavid</span>
+      <a href="mailto:jd.reyespaez@gmail.com" style="font-size: 0.8125rem; color: var(--ink-soft); text-decoration: none; transition: color 0.15s;"
+        onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-soft)'">
+        jd.reyespaez@gmail.com
+      </a>
+    </div>
+  </footer>
+
+</Layout>
+
+<script>
+  const input = document.getElementById("chat-input") as HTMLInputElement;
+  const sendBtn = document.getElementById("chat-send") as HTMLButtonElement;
+  const messages = document.getElementById("chat-messages") as HTMLDivElement;
+  const sugerenciasContainer = document.getElementById("sugerencias") as HTMLDivElement;
+
+  function addMessage(text: string, isUser: boolean) {
+    const div = document.createElement("div");
+    div.style.cssText = `
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      max-width: 85%;
+      word-wrap: break-word;
+    `;
+    if (isUser) {
+      div.style.background = "var(--neon)";
+      div.style.color = "#0C0C0C";
+      div.style.alignSelf = "flex-end";
+      div.style.fontWeight = "500";
+    } else {
+      div.style.background = "var(--bg-3)";
+      div.style.color = "var(--ink)";
+    }
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  function addTyping() {
+    const div = document.createElement("div");
+    div.id = "typing-indicator";
+    div.style.cssText = `
+      background: var(--bg-3);
+      color: var(--ink-soft);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      max-width: 85%;
+    `;
+    div.textContent = "…";
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  async function sendMessage(text?: string) {
+    const msg = (text ?? input.value).trim();
+    if (!msg) return;
+    input.value = "";
+    sugerenciasContainer.style.display = "none";
+    addMessage(msg, true);
+    const typing = addTyping();
+    sendBtn.disabled = true;
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg }),
+      });
+      const data = await res.json();
+      typing.remove();
+      addMessage(data.reply || "No pude responder en este momento.", false);
+    } catch {
+      typing.remove();
+      addMessage("Algo salió mal. Intenta de nuevo.", false);
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  sendBtn.addEventListener("click", () => sendMessage());
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(); });
+
+  // Theme toggle
+  const themeBtn = document.getElementById("theme-toggle") as HTMLButtonElement;
+  const root = document.documentElement;
+
+  function getTheme() {
+    return root.dataset.theme ?? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  }
+
+  function applyTheme(theme: string) {
+    root.dataset.theme = theme;
+    themeBtn.textContent = theme === "dark" ? "🌸" : "🌙";
+    themeBtn.title = theme === "dark" ? "Primavera de Medellín" : "Noche de Bogotá";
+    localStorage.setItem("theme", theme);
+  }
+
+  // Init from storage
+  const saved = localStorage.getItem("theme");
+  if (saved) applyTheme(saved);
+  else applyTheme(getTheme());
+
+  themeBtn.addEventListener("click", () => {
+    applyTheme(getTheme() === "dark" ? "light" : "dark");
+  });
+
+  document.querySelectorAll<HTMLButtonElement>(".sugerencia").forEach((btn) => {
+    btn.addEventListener("mouseover", () => {
+      btn.style.borderColor = "var(--neon)";
+      btn.style.color = "var(--neon)";
+    });
+    btn.addEventListener("mouseout", () => {
+      btn.style.borderColor = "var(--line)";
+      btn.style.color = "var(--ink-soft)";
+    });
+    btn.addEventListener("click", () => sendMessage(btn.textContent ?? ""));
+  });
+</script>

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────
+   DARK  →  Noche de Bogotá
+   Frío, concreto, niebla, luces de calle
+   ───────────────────────────────────────── */
+:root {
+  --bg:       #0D0F14;   /* cielo bogotano antes del amanecer */
+  --bg-2:     #141720;   /* concreto húmedo */
+  --bg-3:     #1C2030;   /* sombra de edificio */
+  --ink:      #E4E8F5;   /* blanco frío con azul */
+  --ink-soft: #7B85A0;   /* niebla */
+  --neon:     #F0B429;   /* farola de Séptima */
+  --line:     #252B3D;   /* grieta en el pavimento */
+}
+
+/* ─────────────────────────────────────────
+   LIGHT  →  Primavera de Medellín
+   Verde, cálido, flores, luz dorada
+   ───────────────────────────────────────── */
+:root[data-theme="light"] {
+  --bg:       #FDFAF3;   /* tarde de sol del Valle de Aburrá */
+  --bg-2:     #F4F0E2;   /* papel cálido */
+  --bg-3:     #EAE4D0;   /* tierra antioqueña */
+  --ink:      #1C1A10;   /* café oscuro */
+  --ink-soft: #7A6E52;   /* barro seco */
+  --neon:     #4A8C28;   /* vegetación del cerro */
+  --line:     #DDD8C4;   /* pétalo seco */
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:       #FDFAF3;
+    --bg-2:     #F4F0E2;
+    --bg-3:     #EAE4D0;
+    --ink:      #1C1A10;
+    --ink-soft: #7A6E52;
+    --neon:     #4A8C28;
+    --line:     #DDD8C4;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  transition: background 0.25s, color 0.25s;
+}
+
+* { box-sizing: border-box; }
+
+::selection {
+  background: var(--neon);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 2px; }
